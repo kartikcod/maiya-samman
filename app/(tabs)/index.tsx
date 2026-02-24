@@ -1,98 +1,211 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import React from "react";
+import {
+  SafeAreaView,
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+  TouchableOpacity,
+} from "react-native";
+import { Ionicons, MaterialIcons, MaterialCommunityIcons } from "@expo/vector-icons";
+import { StatusBar } from "expo-status-bar";
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
-
-export default function HomeScreen() {
+const index = () => {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <SafeAreaView style={styles.safe}>
+       <StatusBar
+    style="light" 
+    backgroundColor="#E91E63" 
+    translucent={false} 
+  />
+      <ScrollView showsVerticalScrollIndicator={false}>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+
+        {/* 💰 Amount Card */}
+        <View style={styles.amountCard}>
+          <Text style={styles.amountTitle}>अगली किस्त</Text>
+          <Text style={styles.amount}>₹ 1,000</Text>
+          <Text style={styles.date}>जमा होने की तिथि: 10 मार्च 2026</Text>
+        </View>
+
+        {/* ✅ Eligibility Banner */}
+        <View style={styles.eligibility}>
+          <Ionicons name="checkmark-circle" size={22} color="#16A34A" />
+          <Text style={styles.eligibilityText}>
+            आप योजना के लिए पात्र हैं
+          </Text>
+        </View>
+
+        {/* ⚡ Quick Actions */}
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>त्वरित सेवाएं</Text>
+
+          <View style={styles.row}>
+            <ActionButton
+              icon={<MaterialCommunityIcons name="file-document-edit-outline" size={26} color="#E91E63" />}
+              label="आवेदन करें"
+            />
+            <ActionButton
+              icon={<MaterialIcons name="receipt-long" size={26} color="#6A1B9A" />}
+              label="आवेदन स्थिति"
+            />
+          </View>
+
+          <View style={styles.row}>
+            <ActionButton
+              icon={<MaterialIcons name="history" size={26} color="#0EA5E9" />}
+              label="भुगतान इतिहास"
+            />
+            <ActionButton
+              icon={<Ionicons name="call-outline" size={26} color="#F97316" />}
+              label="हेल्प सेंटर"
+            />
+          </View>
+        </View>
+
+        {/* 📢 Updates */}
+        <View style={styles.infoCard}>
+          <Text style={styles.infoTitle}>नवीनतम अपडेट</Text>
+          <Text style={styles.infoText}>
+            • फरवरी माह की किस्त जारी कर दी गई है।
+          </Text>
+        </View>
+
+        {/* 📋 About Scheme */}
+        <View style={styles.infoCard}>
+          <Text style={styles.infoTitle}>योजना की जानकारी</Text>
+          <Text style={styles.infoText}>
+            यह योजना माताओं के सम्मान और आर्थिक सहायता हेतु चलाई गई है।
+            पात्र लाभार्थियों को प्रतिमाह आर्थिक सहयोग दिया जाता है।
+          </Text>
+        </View>
+
+        <View style={{ height: 100 }} />
+      </ScrollView>
+
+      {/* ☎ Floating Help Button */}
+      <TouchableOpacity style={styles.fab}>
+        <Ionicons name="call" size={26} color="#fff" />
+      </TouchableOpacity>
+    </SafeAreaView>
   );
-}
+};
+
+const ActionButton = ({ icon, label }: any) => (
+  <TouchableOpacity style={styles.actionBtn}>
+    {icon}
+    <Text style={styles.actionText}>{label}</Text>
+  </TouchableOpacity>
+);
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  safe: {
+    flex: 1,
+    backgroundColor: "#F9FAFB",
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  header: {
+    backgroundColor: "#E91E63",
+    padding: 20,
+    borderBottomLeftRadius: 25,
+    borderBottomRightRadius: 25,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  greeting: {
+    color: "#fff",
+    fontSize: 18,
+    fontWeight: "bold",
+  },
+  schemeTitle: {
+    color: "#ffe4f0",
+    marginTop: 4,
+    fontSize: 13,
+  },
+  amountCard: {
+    backgroundColor: "#fff",
+    marginTop: -30,
+    marginHorizontal: 16,
+    padding: 20,
+    borderRadius: 18,
+    elevation: 5,
+  },
+  amountTitle: {
+    fontSize: 14,
+    color: "#6B7280",
+  },
+  amount: {
+    fontSize: 30,
+    fontWeight: "bold",
+    color: "#E91E63",
+    marginVertical: 5,
+  },
+  date: {
+    fontSize: 13,
+    color: "#6B7280",
+  },
+  eligibility: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#ECFDF5",
+    margin: 16,
+    padding: 12,
+    borderRadius: 12,
+  },
+  eligibilityText: {
+    marginLeft: 8,
+    color: "#065F46",
+    fontSize: 14,
+    fontWeight: "600",
+  },
+  section: {
+    paddingHorizontal: 16,
+  },
+  sectionTitle: {
+    fontSize: 16,
+    fontWeight: "bold",
+    marginBottom: 12,
+  },
+  row: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginBottom: 12,
+  },
+  actionBtn: {
+    backgroundColor: "#fff",
+    width: "48%",
+    padding: 18,
+    borderRadius: 16,
+    alignItems: "center",
+    elevation: 3,
+  },
+  actionText: {
+    marginTop: 8,
+    fontSize: 13,
+    fontWeight: "600",
+  },
+  infoCard: {
+    backgroundColor: "#fff",
+    margin: 16,
+    padding: 16,
+    borderRadius: 16,
+    elevation: 3,
+  },
+  infoTitle: {
+    fontSize: 15,
+    fontWeight: "bold",
+    marginBottom: 6,
+  },
+  infoText: {
+    fontSize: 13,
+    color: "#6B7280",
+  },
+  fab: {
+    position: "absolute",
+    bottom: 20,
+    right: 20,
+    backgroundColor: "#6A1B9A",
+    padding: 18,
+    borderRadius: 50,
+    elevation: 6,
   },
 });
+
+export default index;
